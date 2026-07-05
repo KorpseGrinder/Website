@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ENVIRYA DESIGN TOKENS — single source of truth for the palette.
+ * Approximate reads from the current envirya.in (royal indigo + green).
+ * Swap these hex values for the exact brand colors when available;
+ * mirror any changes in tailwind.config.ts.
+ */
+:root {
+  /* Colours are stored as space-separated RGB channels so Tailwind's
+     opacity modifiers (e.g. bg-indigo/40) work everywhere. To re-brand,
+     convert your hex to "R G B" and paste below. */
+  --indigo: 30 26 140;      /* #1e1a8c primary brand / hero background */
+  --indigo-deep: 20 17 82;  /* #141152 footer + deepest sections */
+  --indigo-card: 44 39 176; /* #2c27b0 raised cards / brighter panels */
+  --indigo-hi: 59 52 201;   /* #3b34c9 gradient highlight */
+  --green: 87 193 95;       /* #57c15f accent + CTAs */
+  --green-deep: 62 168 76;  /* #3ea84c hover / underlines */
+  --ink: 27 26 110;         /* #1b1a6e headings + logo on light */
+  --muted: 74 79 99;        /* #4a4f63 body text on light */
+  --light: 255 255 255;     /* #ffffff light content sections */
+  --paper: 244 246 251;     /* #f4f6fb subtle off-white band */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--light));
+  color: rgb(var(--muted));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--green));
+  color: #06210b;
+}
+
+/* Thin, tasteful scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--indigo-deep));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--indigo-card));
+  border-radius: 999px;
+}
+
+@layer components {
+  .container-max {
+    @apply mx-auto w-full max-w-content px-6 md:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand-green text-[#06210b] hover:bg-brand-green-deep hover:-translate-y-0.5 hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply btn border border-white/25 bg-white/5 text-white backdrop-blur hover:border-brand-green hover:text-brand-green;
+  }
+  .btn-outline {
+    @apply btn border border-brand-ink/15 text-brand-ink hover:border-brand-green hover:text-brand-green-deep;
+  }
+  /* Animated gradient underline used on section headings (echoes the site's green rule) */
+  .rule-green {
+    @apply block h-[3px] w-16 rounded-full bg-brand-green;
+  }
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-md;
+  }
+}
+
+/* Grid texture used behind dark indigo sections */
+.bg-grid {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000 0%, transparent 100%);
+}
+
+/* Respect reduced-motion: disable all non-essential animation */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
